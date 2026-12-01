@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: console-differences.html 
-keywords: netapp console, netapp console local deployment, comparison, saas, self-hosted, deployment modes, on-premises, cloud, storage management, data sovereignty, agentless, ONTAP fleet management, policy enforcement, storage class policies, data residency, vCenter, fleet management, workload analyzer, identity federation, autonomous, active directory, bring-your-own-license, local 
-summary: NetApp Console は、Console エージェントを使用してクラウドとオンプレミスのストレージシステムを管理する SaaS アプリケーションです。NetApp Console ローカル展開は、ポリシーの適用、ドリフトの修正、および完全なデータ主権を備えたエンタープライズ規模の ONTAP フリート管理のための、セルフホスト型エージェントレス仮想マシンです。 
+keywords: netapp console, netapp console local deployment, compare, saas, self-hosted, virtual machine, VM, storagegrid, e-series, backup and recovery, disaster recovery, fleet management, storage class policies, data sovereignty, active directory, bring-your-own-license, autonomous, local 
+summary: NetApp Console（SaaS）と、ONTAP、StorageGRID、Eシリーズシステム向けの自己ホスト型仮想マシン（VM）であるNetApp Consoleのローカル展開を比較します。 
 ---
 = NetApp Console と NetApp Console のローカル展開の違い
 :hardbreaks:
@@ -13,48 +13,47 @@ summary: NetApp Console は、Console エージェントを使用してクラウ
 :imagesdir: ./media/
 
 
+[role="lead"]
+NetApp ConsoleとNetApp Consoleローカルデプロイメントを比較して、お客様の環境、ストレージシステム、データサービスに最適なものを決定してください。NetApp Consoleは、お客様の環境に導入するConsoleエージェントを使用します。Consoleローカルデプロイメントは、ポリシーベースのストレージ管理を使用してオンプレミスのONTAP、StorageGRID、およびEシリーズシステムを管理するエージェントレス仮想マシン（VM）です。
 
-NOTE: クラウドとオンプレミス環境を管理し、プラットフォームインフラストラクチャを NetApp に任せたい場合は、NetApp Console を選択してください。大規模なオンプレミス ONTAP 環境を管理し、完全なデータ主権とポリシーベースのストレージ管理が必要な場合は、NetApp Console ローカル展開を選択してください。
+
+NOTE: NetApp Consoleは、クラウドおよびオンプレミス環境を管理し、プラットフォームインフラをNetAppに管理させたい場合に選択してください。NetApp Consoleのローカル環境への導入は、大規模なオンプレミスストレージ環境を管理し、ポリシーベースのストレージ管理と、自社のインフラストラクチャ内に留まる管理トラフィックが必要な場合に選択してください。
 
 
 
 [[netapp-console]]
 == NetApp Console
 
-NetAppは、NetApp ConsoleをSaaSアプリケーションとしてホストおよびメンテナンスします。登録後すぐにストレージの管理を開始できます。ストレージシステムを管理するには、クラウドまたはオンプレミス環境に軽量のコンソールエージェントをデプロイします。エージェントはNetApp Consoleプラットフォームにアウトバウンド接続し、NetAppがプラットフォームの認証、アップグレード、および可用性を自動的に処理します。
+NetAppは、NetApp ConsoleをSaaSアプリケーションとしてホストおよび保守します。ストレージシステムを管理するには、クラウド環境またはオンプレミス環境にConsoleエージェントを導入します。エージェントはNetApp Consoleプラットフォームにアウトバウンド接続し、NetAppがプラットフォームの認証、アップグレード、可用性を自動的に処理します。
 
 NetApp Console は、制限モード（独自のパブリッククラウドにインストールされ、アウトバウンド接続が制限されている）とプライベートモード（オンプレミスまたはクラウドにインストールされ、エアギャップ環境を含む NetApp Console プラットフォームへの接続がない）もサポートしています。
 
-https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["NetApp Consoleの導入モードについて学ぶ"]。
+https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["NetApp Consoleの導入モードについて学ぶ"^]。
 
-NetApp Consoleは、Amazon FSx for ONTAP、Cloud Volumes ONTAP、Amazon S3、Google Cloud Storage、Eシリーズ、StorageGRID、オンプレミスONTAPクラスターなどのクラウドストレージを含む、幅広いストレージシステムをサポートしています。NetApp Backup and Recovery、NetApp Disaster Recovery、NetApp Ransomware Resilience、NetApp Copy and Sync、NetApp Data Classificationなど、NetAppデータサービスのフルスイートへのアクセスを提供します。NetApp Consoleは、Digital Advisor、ライフサイクルプランニング、サステナビリティダッシュボードなどのサポート契約機能も提供しています。
+NetApp Consoleは、Amazon FSx for ONTAP、Cloud Volumes ONTAP、Amazon S3、Google Cloud Storage、オンプレミスのONTAPクラスタ、Eシリーズ、StorageGRIDなど、幅広いストレージシステムをサポートしています。また、NetApp Backup and Recovery、NetApp Disaster Recovery、NetApp Ransomware Resilience、NetApp Copy and Sync、NetApp Data Classificationのほか、Digital Advisor、ライフサイクルプランニング、サステナビリティダッシュボードなどのサポート契約機能も提供します。
 
-NetApp Consoleは、ハイブリッドクラウド環境を管理し、最大限の機能、運用維持の手間軽減、そして柔軟なライセンス体系を求める組織に最適です。
-
-https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["NetApp Console^について説明します。"]
+https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["NetApp Consoleについて学ぶ"^]。
 
 
 
 [[netapp-console-local-deployment]]
 == NetApp Console ローカル展開
 
-NetApp Console のローカル展開では、NetApp Console のコントロールプレーンをお客様自身のオンプレミスインフラストラクチャ内で完全に実行でき、管理トラフィックが環境外に流出することはありません。仮想アプライアンスイメージを使用してコンソールを仮想マシンとしてデプロイし、vCenter環境内の他の仮想マシンと同様に管理します。コンソールエージェントは不要です。仮想マシンは、お客様の ONTAP クラスターと直接通信します。
+Console ローカル展開を使用すると、NetApp Console コントロール プレーン全体をお客様自身のオンプレミスインフラストラクチャ内で実行できます。管理トラフィックはお客様の環境内に留まりますが、アウトバウンドインターネットアクセスを必要とする次の機能は除きます：NetApp への AutoSupport メッセージ、Amazon S3 または Azure Blob Storage への NetApp Backup and Recovery バックアップ、およびお客様が設定した大規模言語モデルエンドポイントへのリクエスト。Console ローカル展開の仮想マシン（VM）は仮想アプライアンスイメージから展開し、vCenter 環境内の他の VM と同様に管理します。Console エージェントは必要ありません。Console ローカル展開の VM は、管理対象の ONTAP、StorageGRID、および Eシリーズシステムと直接通信します。
 
-NetApp Console のプライベートモードはエアギャップおよびオンプレミスデプロイメントもサポートしていますが、Console ローカルデプロイメントは、エンタープライズ規模の ONTAP フリート管理に特化して設計されています。これは、どの NetApp Console デプロイメントモードでも利用できない機能を追加するものです：
+Consoleのローカル展開では、プライベートモードを含むどのNetApp Console展開モードでも利用できない、次の機能が追加されます：
 
 ストレージクラスポリシー:: パフォーマンス、容量、階層化の要件をまとめた再利用可能なテンプレートとして、ストレージ標準を一度定義します。すべてのプロビジョニングは承認済みのクラスを使用し、Console のローカル展開はワークロードのコンプライアンスを継続的に監視し、ドリフトを特定します。
 フリート管理:: ビジネス構造を反映したフォルダとフリートにクラスターを整理し、組織、フォルダ、またはフリートのスコープで管理を委任します。
 ワークロードアナライザー:: レイテンシ、スループット、1秒あたりの入出力操作数、および構成変更を時系列で相関させることで、ワークロードに影響が出る前にパフォーマンスの問題を特定します。
 大規模言語モデル統合:: 独自の大規模言語モデルに接続することで、自然言語を使用してストレージをプロビジョニングしたり、アラートを調査したり、ストレージ環境に関する状況に応じた回答を取得したりできます。
-ガイド付きおよび自動化された修復:: ワークロードがストレージクラスから逸脱したり、アラートが発生したりした場合、Console のローカル展開では修正推奨事項が提供されます。ガイド付き手順またはワンクリック自動修復機能を使用して、手動操作なしでコンプライアンスを回復できます。
+ガイド付きおよび自動化された修復:: ワークロードがストレージクラスから逸脱した場合、またはアラートが発生した場合は、Fix-Itの推奨事項に従って準拠状態を回復してください。ガイド付き手順またはワンクリック自動修復をご利用ください。
 メールとウェブフックによるアラート配信:: 保管状況が変化した際に、適切なチームにアラートが届くように、メールとWebhookの通知チャネルを設定してください。Webhookは、既存の監視ツールやインシデント管理ツールと連携します。
 
 
-コンソールのローカル展開は、オンプレミス ONTAP クラスターと NetApp Backup and Recovery をサポートしています。Active Directory と連携してフェデレーション認証を実現し、ローカルユーザー向けの多要素認証もサポートしています。
+Consoleのローカル展開では、オンプレミスのONTAPクラスタ、StorageGRIDおよびEシリーズシステム、NetApp Backup and Recovery、およびlink:https://docs.netapp.com/us-en/console-local/task-disaster-rec-setup.html["NetApp Disaster Recovery"^]をサポートしています。Active Directoryと統合し、ローカルユーザの多要素認証をサポートします。
 
-コンソールローカル展開は、ポリシーベースのプロビジョニング、自動コンプライアンスチェック、および完全なデータ主権を必要とする大規模なオンプレミス ONTAP 環境を持つ組織に最適です。
-
-link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["NetApp Consoleのローカル展開について説明します。"^]
+link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["NetApp Console のローカル展開について"^]。
 
 
 
@@ -71,19 +70,19 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | 機能 | NetApp Console | NetApp Console ローカル展開 
 
 
-| オンプレミスのONTAPクラスタ | はい（Console エージェントが必要です） | はい（コンソール仮想マシンからの直接通信） 
+| オンプレミスのONTAPクラスタ | はい（Console エージェントが必要です） | はい（ConsoleローカルデプロイメントVMからの直接通信） 
 
 
 | クラウドストレージシステム（Amazon FSx for ONTAP、Cloud Volumes ONTAP、Amazon S3、およびその他） | はい | いいえ 
 
 
-| EシリーズとStorageGRID | はい | いいえ 
+| EシリーズとStorageGRID | はい | はい 
 
 
 | NetApp Backup and Recovery | はい | はい 
 
 
-| NetApp Disaster Recovery | はい | いいえ 
+| NetApp Disaster Recovery | はい | はい 
 
 
 | NetApp Ransomware Resilience | はい | いいえ 
@@ -111,6 +110,12 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 
 
 | AI支援オペレーションのための大規模言語モデルの統合 | いいえ | はい 
+
+
+| ONTAPアップグレード | はい | はい 
+
+
+| ONTAP MetroCluster | いいえ | はい 
 |===
 
 
@@ -122,7 +127,7 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | 機能 | NetApp Console | NetApp Console ローカル展開 
 
 
-| 展開モデル | NetAppがホストするSoftware as a Service（さまざまなデプロイモードを利用可能） | 自社インフラストラクチャ内でホストされる仮想マシン 
+| 展開モデル | NetAppがホストするSoftware as a Serviceです。制限モードとプライベートモードでは、お客様ご自身の環境にインストールします。 | 自社インフラストラクチャ内でホストされるVM 
 
 
 | コンソールエージェントが必要です | はい | いいえ 
@@ -131,10 +136,10 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | ソフトウェアのアップグレード | NetAppによる自動管理 | 手動 
 
 
-| ユーザーインターフェースアクセス | NetApp Consoleアプリケーション（インターネットまたは仮想マシンからのアクセス） | コンソール仮想マシン（ローカル、インターネット不要） 
+| ユーザーインターフェースアクセス | NetApp Consoleアプリケーション（インターネットまたはVMアクセス） | ConsoleローカルデプロイメントVM 
 
 
-| データ主権 | 管理トラフィックはNetApp Consoleプラットフォームに送られます | データや管理トラフィックがお客様の環境から外部に出ることはありません。 
+| データ主権 | 管理トラフィックはNetApp Consoleプラットフォームに送られます | 管理トラフィックは、AutoSupportメッセージ、Amazon S3またはAzure Blob StorageへのBackup and Recoveryのバックアップ、および設定した大規模言語モデルエンドポイントへのリクエストを除き、お客様の環境内に留まります。 
 
 
 | Active Directoryとの統合 | いいえ | はい 
