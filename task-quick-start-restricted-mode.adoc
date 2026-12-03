@@ -129,7 +129,7 @@ Licenses and subscriptionsの管理
 
 * BYOL
 +
-Cloud Volumes ONTAPの場合、容量ベースのライセンスとノードベースのライセンスの両方が BYOL でサポートされます。
+Cloud Volumes ONTAPの場合、BYOLでは容量ベースのライセンスのみがサポートされます。
 
 
 | いいえ 

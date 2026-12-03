@@ -94,7 +94,7 @@ Licenses and subscriptionsの管理
 * プライベート モードでは BYOL のみがサポートされます。
 
 
-https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-manage-node-licenses.html#add-unassigned-licenses["ライセンスを追加する方法を確認する"^]
+https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-manage-capacity-licenses.html#how-licenses-are-added-to-netapp-console["ライセンスを追加する方法を確認する"^]
 | いいえ 
 
 
